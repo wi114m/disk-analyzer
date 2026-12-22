@@ -2,12 +2,14 @@
 #   .\install.ps1                 install or update
 #   .\install.ps1 -Dir D:\Apps\DA install to another folder
 #   .\install.ps1 -Uninstall      remove
+# Without the setup .exe next to it, downloads the latest release from GitHub.
 param(
     [string]$Dir,
     [switch]$Uninstall
 )
 $ErrorActionPreference = "Stop"
 $name = "Disk Analyzer"
+$repo = "wi114m/disk-analyzer"
 
 function Get-Installed {
     Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*",
@@ -21,6 +23,20 @@ function Invoke-Setup($file, $arguments) {
         Write-Host "Не вдалося, код помилки Windows Installer: $code"
         exit 1
     }
+}
+
+function Save-Latest($folder) {
+    $ProgressPreference = "SilentlyContinue"
+    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor "Tls12"
+    $asset = (Invoke-RestMethod "https://api.github.com/repos/$repo/releases/latest").assets |
+        Where-Object { $_.name -like "*.exe" } | Select-Object -First 1
+    if (-not $asset) { throw "в останньому релізі немає інсталятора" }
+    $file = Join-Path $folder $asset.name
+    Invoke-WebRequest $asset.browser_download_url -OutFile $file -UseBasicParsing
+    if ($asset.digest -and $asset.digest -ne "sha256:$((Get-FileHash $file).Hash)") {
+        throw "файл завантажився з помилкою"
+    }
+    Get-Item $file
 }
 
 if (Get-Process $name -ErrorAction SilentlyContinue) {
@@ -39,11 +55,12 @@ if ($Uninstall) {
     exit 0
 }
 
-$setup = Get-ChildItem $PSScriptRoot, "$PSScriptRoot\..\target\dist" -Filter "$name-*.exe" -ErrorAction SilentlyContinue |
+$setup = Get-ChildItem $PSScriptRoot, "$PSScriptRoot\..\target\dist" -Filter "Disk?Analyzer-*.exe" -ErrorAction SilentlyContinue |
     Sort-Object { [version]($_.BaseName -replace '^.*-') } | Select-Object -Last 1
+$download = $null
 if (-not $setup) {
-    Write-Host "Поруч немає файлу $name-<версія>.exe. Зберіть його: packaging\build-exe.ps1"
-    exit 1
+    $download = Join-Path $env:TEMP "disk-analyzer-$([guid]::NewGuid())"
+    New-Item -ItemType Directory $download | Out-Null
 }
 
 $arguments = "/qn /norestart"
@@ -56,8 +73,21 @@ if ($Dir) {
     # Unescaped, the installer quotes the whole argument and msiexec rejects it.
     $arguments += " INSTALLDIR=\`"$($Dir.TrimEnd('\'))\`""
 }
-Write-Host "Встановлення $($setup.BaseName)..."
-Invoke-Setup $setup.FullName $arguments
+try {
+    if ($download) {
+        Write-Host "Завантаження з GitHub..."
+        try {
+            $setup = Save-Latest $download
+        } catch {
+            Write-Host "Не вдалося завантажити: $($_.Exception.Message)"
+            exit 1
+        }
+    }
+    Write-Host "Встановлення $($setup.BaseName)..."
+    Invoke-Setup $setup.FullName $arguments
+} finally {
+    if ($download) { Remove-Item $download -Recurse -Force }
+}
 $installed = Get-Installed
 if (-not $installed) {
     Write-Host "Інсталятор завершився, але програму не знайдено серед встановлених"
