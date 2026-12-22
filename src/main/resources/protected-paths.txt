@@ -1,0 +1,28 @@
+# Paths that Disk Analyzer refuses to delete.
+# One path per line, environment variables like %SystemRoot% are expanded.
+# A path ending with \* protects everything inside it. Without it only the path
+# itself is protected, its contents can still be deleted.
+# Drive roots and folders that contain a protected path are always protected.
+
+%SystemRoot%\*
+%ProgramFiles%\WindowsApps\*
+%SystemDrive%\$Recycle.Bin\*
+%SystemDrive%\System Volume Information\*
+%SystemDrive%\Recovery\*
+%SystemDrive%\Boot\*
+%SystemDrive%\pagefile.sys
+%SystemDrive%\hiberfil.sys
+%SystemDrive%\swapfile.sys
+
+%ProgramFiles%
+%ProgramFiles(x86)%
+%ProgramData%
+
+%USERPROFILE%
+%USERPROFILE%\AppData
+%USERPROFILE%\AppData\Local
+%USERPROFILE%\AppData\Roaming
+%USERPROFILE%\Desktop
+%USERPROFILE%\Documents
+%USERPROFILE%\Downloads
+%USERPROFILE%\OneDrive

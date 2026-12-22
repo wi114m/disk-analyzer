@@ -1,0 +1,278 @@
+/* Colours come from the AtlantaFX theme, so the same rules work in light and dark mode. */
+
+.main-view {
+    -fx-background-color: -color-bg-default;
+}
+
+.main-toolbar {
+    -fx-padding: 8 14 8 14;
+    -fx-spacing: 8;
+    -fx-background-color: -color-bg-default;
+    -fx-border-color: -color-border-muted;
+    -fx-border-width: 0 0 1 0;
+}
+
+.brand .label {
+    -fx-font-size: 1.15em;
+    -fx-font-weight: bold;
+}
+
+.main-toolbar .button.fast-scan {
+    -fx-text-fill: -color-accent-fg;
+    -fx-background-color: -color-accent-subtle;
+    -fx-border-color: -color-accent-muted;
+}
+
+.main-toolbar .button.fast-scan:hover {
+    -fx-background-color: -color-accent-muted;
+}
+
+.drive-pane {
+    -fx-background-color: -color-bg-subtle;
+    -fx-border-color: -color-border-muted;
+    -fx-border-width: 0 1 0 0;
+}
+
+.pane-title {
+    -fx-font-size: 0.85em;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-fg-muted;
+    -fx-padding: 0 4 0 4;
+}
+
+.drive-pane .list-view {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+.drive-pane .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 4 0 4 0;
+}
+
+.drive-card {
+    -fx-background-color: -color-bg-default;
+    -fx-background-radius: 8;
+    -fx-border-color: -color-border-muted;
+    -fx-border-radius: 8;
+    -fx-padding: 10 12 10 12;
+}
+
+.drive-cell:hover .drive-card {
+    -fx-border-color: -color-border-default;
+}
+
+.drive-cell:selected .drive-card {
+    -fx-border-color: -color-accent-emphasis;
+    -fx-background-color: -color-accent-subtle;
+}
+
+.drive-name {
+    -fx-font-weight: bold;
+}
+
+.drive-percent {
+    -fx-text-fill: -color-fg-muted;
+    -fx-font-size: 0.9em;
+}
+
+.drive-percent.full {
+    -fx-text-fill: -color-danger-fg;
+    -fx-font-weight: bold;
+}
+
+.drive-details {
+    -fx-text-fill: -color-fg-muted;
+    -fx-font-size: 0.9em;
+}
+
+.drive-bar {
+    -fx-pref-height: 6px;
+}
+
+.drive-bar > .track,
+.drive-bar > .bar {
+    -fx-background-radius: 3;
+}
+
+.drive-bar.full > .bar {
+    -fx-background-color: -color-danger-emphasis;
+}
+
+.scan-title {
+    -fx-font-size: 1.35em;
+    -fx-font-weight: bold;
+}
+
+.scan-meta {
+    -fx-text-fill: -color-fg-muted;
+}
+
+.dir-cell {
+    -fx-font-weight: bold;
+}
+
+.aggregate-cell {
+    -fx-text-fill: -color-fg-muted;
+    -fx-font-style: italic;
+}
+
+.percent-bar {
+    -fx-pref-height: 6px;
+}
+
+.percent-bar > .track,
+.percent-bar > .bar {
+    -fx-background-radius: 3;
+}
+
+.scan-size {
+    -fx-font-style: italic;
+    -fx-text-fill: -color-fg-muted;
+}
+
+.empty-state {
+    -fx-alignment: center;
+    -fx-padding: 24;
+}
+
+.empty-title {
+    -fx-font-size: 1.15em;
+    -fx-font-weight: bold;
+}
+
+.empty-hint {
+    -fx-text-fill: -color-fg-muted;
+    -fx-text-alignment: center;
+}
+
+.status-bar {
+    -fx-background-color: -color-bg-subtle;
+    -fx-border-color: -color-border-muted;
+    -fx-border-width: 1 0 0 0;
+}
+
+.status-bar .label {
+    -fx-text-fill: -color-fg-muted;
+}
+
+.danger-text {
+    -fx-text-fill: -color-danger-fg;
+}
+
+.treemap {
+    -fx-background-color: -color-bg-subtle;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.map-path {
+    -fx-font-weight: bold;
+}
+
+.map-hover {
+    -fx-text-fill: -color-fg-muted;
+}
+
+.programs-summary {
+    -fx-text-fill: -color-fg-muted;
+}
+
+.cleanup-description {
+    -fx-text-fill: -color-fg-muted;
+    -fx-padding: 0 0 0 26;
+}
+
+.cleanup-size {
+    -fx-font-weight: bold;
+}
+
+/* The theme leaves accent buttons in a toolbar with light text on a light background. */
+.main-toolbar .button.accent {
+    -fx-background-color: -color-accent-emphasis;
+    -fx-border-color: -color-accent-emphasis;
+    -fx-text-fill: -color-fg-emphasis;
+}
+
+.main-toolbar .button.accent:hover {
+    -fx-background-color: -color-accent-fg;
+    -fx-border-color: -color-accent-fg;
+}
+
+.main-toolbar .button.accent:disabled {
+    -fx-opacity: 1;
+    -fx-background-color: -color-bg-subtle;
+    -fx-border-color: -color-border-muted;
+    -fx-text-fill: -color-fg-subtle;
+}
+
+.hint-muted {
+    -fx-text-fill: -color-fg-muted;
+}
+
+.hint-chip {
+    -fx-font-size: 0.85em;
+    -fx-background-radius: 9;
+    -fx-padding: 2 9 2 9;
+    -fx-text-fill: -color-fg-muted;
+    -fx-background-color: -color-neutral-subtle;
+}
+
+.hint-chip.hint-safe {
+    -fx-text-fill: -color-success-fg;
+    -fx-background-color: -color-success-subtle;
+}
+
+.hint-chip.hint-review {
+    -fx-text-fill: -color-warning-fg;
+    -fx-background-color: -color-warning-subtle;
+}
+
+.hint-chip.hint-managed,
+.hint-chip.hint-program {
+    -fx-text-fill: -color-accent-fg;
+    -fx-background-color: -color-accent-subtle;
+}
+
+.hint-chip.hint-keep {
+    -fx-text-fill: -color-danger-fg;
+    -fx-background-color: -color-danger-subtle;
+}
+
+.overview-card {
+    -fx-background-color: -color-bg-subtle;
+    -fx-background-radius: 8;
+    -fx-padding: 16 18 16 18;
+}
+
+.overview-headline {
+    -fx-font-size: 1.6em;
+    -fx-font-weight: bold;
+}
+
+.overview-section {
+    -fx-font-size: 1.1em;
+    -fx-font-weight: bold;
+    -fx-padding: 4 0 2 0;
+}
+
+.overview-row {
+    -fx-padding: 10 4 8 0;
+    -fx-border-color: -color-border-muted;
+    -fx-border-width: 0 0 1 0;
+}
+
+.overview-title,
+.overview-title > .label {
+    -fx-font-weight: bold;
+}
+
+.overview-size {
+    -fx-font-weight: bold;
+}
+
+.trash-notice {
+    -fx-background-color: -color-warning-subtle;
+    -fx-padding: 8 12 8 12;
+}

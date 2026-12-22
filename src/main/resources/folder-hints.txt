@@ -1,0 +1,98 @@
+# What well-known folders are and what to do with them.
+# pattern | verdict | title | advice
+#
+# Environment variables are expanded, * matches one path segment or a part of it,
+# a leading **\ matches at any depth. The first matching line wins.
+#
+# safe     can be removed, programs create it again
+# review   can be removed after a look at what is inside
+# managed  has to be removed from its own program or from Windows settings
+# program  an installed program, removed by its uninstaller
+# keep     should not be touched
+# info     only explains the folder, says nothing about what is inside
+
+# Windows
+%SystemDrive%\Windows.old | managed | Попередня версія Windows | Видаляється через Параметри > Система > Пам'ять > Тимчасові файли. Після цього не вийде повернутися до старої версії
+%SystemDrive%\$WINDOWS.~BT | managed | Файли оновлення Windows | Видаляється через Параметри > Система > Пам'ять > Тимчасові файли
+%SystemDrive%\$Windows.~WS | managed | Файли встановлення Windows | Видаляється через Параметри > Система > Пам'ять > Тимчасові файли
+%SystemRoot% | keep | Windows | Системна папка. Зайве звідси прибирає «Очищення диска» Windows
+%SystemDrive%\hiberfil.sys | keep | Файл гібернації | Сам файл не видаляйте. Він зникне, якщо вимкнути гібернацію командою powercfg /h off
+%SystemDrive%\pagefile.sys | keep | Файл підкачки | Потрібен Windows, коли бракує оперативної пам'яті
+%SystemDrive%\swapfile.sys | keep | Файл підкачки застосунків | Потрібен Windows
+%SystemDrive%\Recovery | keep | Відновлення Windows | Потрібне для відновлення системи
+**\System Volume Information | keep | Точки відновлення | Розмір змінюється в налаштуваннях «Захист системи», а не видаленням папки
+**\$Recycle.Bin | keep | Кошик | Очищується на вкладці «Очищення»
+%SystemDrive%\Users | info | Профілі користувачів | Тут особисті файли й налаштування програм. Шукайте зайве всередині
+%ProgramData%\Package Cache | keep | Інсталятори програм | Без них не вийде оновити або видалити частину програм
+%ProgramData% | info | Спільні дані програм | Папка потрібна програмам, видаляти її цілком не можна
+%LOCALAPPDATA%\Package Cache | keep | Інсталятори програм | Без них не вийде оновити або видалити частину програм
+
+# Games
+**\steamapps\common\* | managed | Гра Steam | Видаляйте через Steam: Бібліотека > гра > Керувати > Видалити
+**\steamapps\workshop\content\* | managed | Моди з Майстерні Steam | Відпишіться від модів у Steam, інакше він завантажить їх знову
+**\steamapps\shadercache | safe | Кеш шейдерів Steam | Створиться знову, перший запуск ігор буде трохи довшим
+**\steamapps\downloading | managed | Незавершені завантаження Steam | Скасуйте завантаження в Steam
+%ProgramFiles%\Epic Games\* | managed | Гра Epic Games | Видаляйте через Epic Games Launcher
+**\XboxGames\* | managed | Гра Xbox | Видаляйте через застосунок Xbox або Параметри > Програми
+**\Riot Games\* | managed | Гра Riot | Видаляйте через Параметри > Програми
+%APPDATA%\.minecraft | review | Minecraft | Усередині ваші світи (saves). Скопіюйте їх перед видаленням
+%APPDATA%\PrismLauncher | review | Збірки Minecraft | У збірках (instances) лежать ваші світи та моди
+**\MEmu\MemuHyperv VMs | managed | Емулятор Android | Видаляйте через менеджер емулятора
+
+# Development
+%ProgramFiles%\Unity\Hub\Editor\* | managed | Редактор Unity | Видаляйте через Unity Hub > Installs. Спершу перевірте, чи немає проєктів на цій версії
+%ProgramFiles%\Unity | managed | Редактори Unity | Видаляйте через Unity Hub > Installs. Спершу перевірте, чи немає проєктів на цих версіях
+%LOCALAPPDATA%\Android\Sdk | managed | Android SDK | Зайві версії прибирайте через SDK Manager в Android Studio
+%USERPROFILE%\.android\avd | managed | Емулятори Android | Видаляйте через Device Manager в Android Studio
+%USERPROFILE%\.gradle\caches | review | Кеш Gradle | Завантажиться знову під час наступної збірки
+%USERPROFILE%\.gradle\wrapper | review | Версії Gradle | Потрібні версії завантажаться знову
+%USERPROFILE%\.m2\repository | review | Кеш Maven | Завантажиться знову, крім бібліотек, які ви збирали самі
+%USERPROFILE%\.nuget\packages | review | Кеш NuGet | Завантажиться знову під час наступної збірки
+%USERPROFILE%\.jdks | managed | Версії Java з IntelliJ IDEA | Видаляйте ті, якими не користуються проєкти
+%USERPROFILE%\.lmstudio\models | review | Моделі LM Studio | Завантажені нейромережі. Непотрібні можна видалити в LM Studio
+%USERPROFILE%\.ollama\models | managed | Моделі Ollama | Видаляйте командою ollama rm
+%USERPROFILE%\.cache\huggingface | review | Моделі Hugging Face | Завантажені нейромережі. За потреби завантажаться знову
+%LOCALAPPDATA%\npm-cache | safe | Кеш npm | Завантажиться знову
+%LOCALAPPDATA%\pip\cache | safe | Кеш pip | Завантажиться знову
+%LOCALAPPDATA%\go-build | safe | Кеш збірок Go | Створиться знову під час збірки
+%LOCALAPPDATA%\ms-playwright | review | Браузери Playwright | Потрібні для автотестів. Повертаються командою playwright install
+%LOCALAPPDATA%\vcpkg | review | Кеш vcpkg | Завантажиться знову під час наступної збірки
+%LOCALAPPDATA%\Docker | managed | Дані Docker | Образи й контейнери. Зайве прибирає команда docker system prune
+%LOCALAPPDATA%\wsl | managed | Диски Linux (WSL) | Тут усі файли Linux. Видаляйте дистрибутив командою wsl --unregister
+**\node_modules | review | Бібліотеки Node.js | Повертаються командою npm install у папці проєкту
+%SystemDrive%\OSPanel | review | Open Server Panel | Усередині ваші сайти й бази даних. Скопіюйте їх перед видаленням
+%ProgramFiles%\PostgreSQL | managed | PostgreSQL | У папках data лежать ваші бази. Видаляйте на вкладці «Програми»
+%ProgramData%\MySQL | keep | Бази даних MySQL | Тут ваші бази. Спершу збережіть їх копію
+**\.git | keep | Історія Git | Без неї зникнуть усі коміти й гілки, яких немає на сервері
+
+# Caches and app data
+%LOCALAPPDATA%\Temp | safe | Тимчасові файли | Зручніше прибрати на вкладці «Очищення»: зайняті файли буде пропущено
+%LOCALAPPDATA%\CrashDumps | safe | Звіти про збої програм | Потрібні лише тим, хто шукає причину збою
+%LOCALAPPDATA%\D3DSCache | safe | Кеш DirectX | Створиться знову
+%LOCALAPPDATA%\NVIDIA\DXCache | safe | Кеш шейдерів NVIDIA | Створиться знову, перший запуск ігор буде трохи довшим
+%LOCALAPPDATA%\NVIDIA\GLCache | safe | Кеш шейдерів NVIDIA | Створиться знову
+%LOCALAPPDATA%\Google\Chrome\User Data | keep | Профіль Chrome | Закладки, паролі та історія. Сам кеш прибирається на вкладці «Очищення»
+%LOCALAPPDATA%\Microsoft\Edge\User Data | keep | Профіль Edge | Закладки, паролі та історія. Сам кеш прибирається на вкладці «Очищення»
+%APPDATA%\Mozilla\Firefox\Profiles | keep | Профілі Firefox | Закладки, паролі та історія
+%LOCALAPPDATA%\Packages\* | managed | Дані застосунку з Microsoft Store | Зникнуть, якщо видалити застосунок через Параметри > Програми
+%APPDATA%\Telegram Desktop | review | Telegram | Кеш очищується в Telegram: Налаштування > Дані та сховище. Видалення папки завершить сеанс
+%LOCALAPPDATA%\CapCut\User Data | review | Проєкти та кеш CapCut | Усередині ваші проєкти. Кеш очищується в налаштуваннях CapCut
+%LOCALAPPDATA%\Programs\* | program | Папка програми | Якщо програма є на вкладці «Програми», видаляйте її там
+%LOCALAPPDATA% | info | Дані та кеші програм | Папка потрібна програмам, видаляти її цілком не можна
+%APPDATA% | info | Налаштування програм | Папка потрібна програмам, видаляти її цілком не можна
+%USERPROFILE%\AppData | info | Дані програм | Папка потрібна програмам, видаляти її цілком не можна
+
+# Personal files
+%USERPROFILE%\Downloads | info | Завантаження | Часто тут лежать старі інсталятори й архіви
+%USERPROFILE%\Documents | info | Документи | Ваші файли, а також збереження багатьох ігор
+%USERPROFILE%\OneDrive | info | OneDrive | Видалене тут зникне і з хмари
+%USERPROFILE% | info | Ваш профіль | Особисті файли й налаштування програм. Шукайте зайве всередині
+
+# Generic, so they come last
+%ProgramFiles%\WindowsApps | keep | Застосунки Microsoft Store | Видаляйте через Параметри > Програми
+%ProgramFiles%\Common Files | keep | Спільні файли програм | Потрібні встановленим програмам
+%ProgramFiles(x86)%\Common Files | keep | Спільні файли програм | Потрібні встановленим програмам
+%ProgramFiles%\* | program | Папка програми | Якщо програма є на вкладці «Програми», видаляйте її там
+%ProgramFiles(x86)%\* | program | Папка програми | Якщо програма є на вкладці «Програми», видаляйте її там
+%ProgramFiles% | info | Програми | Видаляйте програми на вкладці «Програми»
+%ProgramFiles(x86)% | info | Програми (32-розрядні) | Видаляйте програми на вкладці «Програми»
