@@ -86,7 +86,8 @@ try {
     Write-Host "Встановлення $($setup.BaseName)..."
     Invoke-Setup $setup.FullName $arguments
 } finally {
-    if ($download) { Remove-Item $download -Recurse -Force }
+    # Remove-Item in PowerShell 5.1 fails on short paths like C:\Users\USERNA~1.
+    if ($download) { [IO.Directory]::Delete($download, $true) }
 }
 $installed = Get-Installed
 if (-not $installed) {

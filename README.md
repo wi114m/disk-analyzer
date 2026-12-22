@@ -84,6 +84,6 @@ The installer goes to `target\dist`. It installs for the current user, so no adm
 rights are needed, and adds Start menu and desktop shortcuts. `install.ps1` next to it installs that build
 instead of downloading the released one.
 
-Pushing a tag like `v1.1.3` builds the installer on GitHub and publishes it as a release.
+Pushing a tag like `v1.1.4` builds the installer on GitHub and publishes it as a release.
 
 To redraw the icon, run `python packaging/make_icon.py` (needs Pillow).
