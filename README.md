@@ -1,7 +1,25 @@
 # Disk Analyzer
 
 Desktop app for Windows that shows what takes up space on your drives.
-Java 21, JavaFX, Maven.
+Java 21, JavaFX, Maven. The interface is in Ukrainian.
+
+![Overview](docs/overview.png)
+
+![Folder tree](docs/tree.png)
+
+![Map, dark theme](docs/map.png)
+
+## Install
+
+Windows 10/11, 64-bit. Download the .exe from [Releases](https://github.com/wi114m/disk-analyzer/releases/latest)
+and run it, or paste this into PowerShell:
+
+```powershell
+irm https://github.com/wi114m/disk-analyzer/releases/latest/download/install.ps1 -OutFile "$env:TEMP\disk-analyzer.ps1"; powershell -ExecutionPolicy Bypass -File "$env:TEMP\disk-analyzer.ps1"
+```
+
+The same command updates an installed version. Add `-Dir <folder>` to pick another folder or `-Uninstall` to remove
+the app. No admin rights are needed. The installer is not signed, so Windows may warn about an unknown publisher.
 
 ## Build
 
@@ -63,13 +81,9 @@ Needs JDK 21+ (with jpackage) and WiX Toolset 3 on PATH:
     powershell -File packaging\build-exe.ps1
 
 The installer goes to `target\dist`. It installs for the current user, so no admin
-rights are needed, and adds Start menu and desktop shortcuts.
+rights are needed, and adds Start menu and desktop shortcuts. `install.ps1` next to it installs that build
+instead of downloading the released one.
 
-Run the .exe for the usual setup wizard, or install from a terminal without any windows:
-
-    powershell -ExecutionPolicy Bypass -File target\dist\install.ps1
-
-The same command updates an installed version. `-Dir <folder>` picks another folder, `-Uninstall` removes the app.
-`install.ps1` looks for the .exe next to it, so the two files can be copied to another computer together.
+Pushing a tag like `v1.1.3` builds the installer on GitHub and publishes it as a release.
 
 To redraw the icon, run `python packaging/make_icon.py` (needs Pillow).
